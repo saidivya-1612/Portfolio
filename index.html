@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papagatla Sai Divya - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f0f0f;
+    --ink-muted: #5a5a5a;
+    --ink-faint: #9a9a9a;
+    --surface: #ffffff;
+    --surface-alt: #f6f5f0;
+    --surface-card: #fafaf7;
+    --accent: #1a3a2a;
+    --accent-bright: #2d6a4f;
+    --accent-light: #e8f5ee;
+    --accent-mid: #52b788;
+    --border: rgba(0,0,0,0.09);
+    --border-strong: rgba(0,0,0,0.15);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 56px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-weight: 400;
+    transition: color 0.2s;
+    letter-spacing: 0.2px;
+  }
+  .nav-links a:hover { color: var(--accent-bright); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2.5rem; max-width: 900px; margin: 0 auto; }
+  section:first-of-type { padding-top: 7rem; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 80px; padding-bottom: 4rem;
+    max-width: 900px; margin: 0 auto;
+    padding-left: 2.5rem; padding-right: 2.5rem;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-light);
+    color: var(--accent-bright);
+    font-size: 12px; font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent-mid);
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+  }
+  .hero h1 .accent-word {
+    color: var(--accent-bright);
+    position: relative;
+  }
+  .hero-desc {
+    font-size: 17px;
+    color: var(--ink-muted);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .btn-primary:hover { background: var(--accent-bright); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--ink);
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--border-strong);
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .btn-outline:hover { border-color: var(--accent-mid); background: var(--accent-light); }
+  .hero-meta {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 0.5px solid var(--border);
+  }
+  .meta-item { }
+  .meta-num {
+    font-family: var(--font-display);
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .meta-label {
+    font-size: 12px; color: var(--ink-faint);
+    margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--accent-mid);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    margin-bottom: 2.5rem;
+    line-height: 1.2;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-tagline {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent-mid);
+    padding: 1rem 1.25rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-top: 1.5rem;
+    line-height: 1.5;
+  }
+  .about-side {
+    background: var(--surface-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .about-side h4 {
+    font-family: var(--font-display);
+    font-size: 13px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.8px;
+    color: var(--ink-faint);
+    margin-bottom: 1rem;
+  }
+  .about-detail {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-bottom: 0.85rem;
+  }
+  .about-detail-icon {
+    width: 28px; height: 28px;
+    background: var(--accent-light);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+  .about-detail-text { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+  .about-detail-text strong { color: var(--ink); font-weight: 500; display: block; font-size: 13px; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .skill-card {
+    background: var(--surface-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .skill-card-icon {
+    width: 36px; height: 36px;
+    background: var(--accent-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 16px;
+  }
+  .skill-card h3 {
+    font-family: var(--font-display);
+    font-size: 14px; font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.85rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    background: var(--surface-alt);
+    border: 0.5px solid var(--border);
+    color: var(--ink-muted);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 400;
+  }
+  .skill-tag.highlight {
+    background: var(--accent-light);
+    border-color: rgba(45,106,79,0.2);
+    color: var(--accent-bright);
+    font-weight: 500;
+  }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .project-card {
+    background: var(--surface-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: border-color 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent-mid); }
+  .project-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 0.85rem;
+    gap: 1rem;
+  }
+  .project-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--ink);
+  }
+  .project-badge {
+    font-size: 11px; font-weight: 500;
+    background: var(--accent-light);
+    color: var(--accent-bright);
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+  .project-desc {
+    color: var(--ink-muted);
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+  }
+  .project-points { list-style: none; margin-bottom: 1.25rem; }
+  .project-points li {
+    font-size: 13.5px; color: var(--ink-muted);
+    padding: 4px 0 4px 18px;
+    position: relative; line-height: 1.65;
+  }
+  .project-points li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent-mid);
+    font-size: 12px;
+  }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-tag {
+    background: var(--surface);
+    border: 0.5px solid var(--border-strong);
+    color: var(--ink);
+    font-size: 11px; font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.2px;
+  }
+
+  /* EDUCATION */
+  .education-list { display: flex; flex-direction: column; gap: 1rem; }
+  .edu-card {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    background: var(--surface-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .edu-year {
+    font-family: var(--font-display);
+    font-size: 12px; font-weight: 600;
+    color: var(--accent-mid);
+    min-width: 80px;
+    padding-top: 3px;
+  }
+  .edu-body h3 {
+    font-family: var(--font-display);
+    font-weight: 600; font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .edu-body .edu-inst {
+    font-size: 13px; color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .edu-score {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--accent-light);
+    color: var(--accent-bright);
+    font-size: 12px; font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-top: 4px;
+  }
+
+  /* CERTS & ACHIEVEMENTS */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .cert-card {
+    background: var(--surface-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .cert-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--accent-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .cert-body h4 {
+    font-size: 13.5px; font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+    line-height: 1.4;
+    font-family: var(--font-display);
+  }
+  .cert-body p {
+    font-size: 12px; color: var(--ink-faint);
+    line-height: 1.5;
+  }
+
+  /* CONTACT */
+  .contact-wrapper {
+    background: var(--accent);
+    border-radius: 16px;
+    padding: 3rem;
+    color: white;
+  }
+  .contact-wrapper .section-label { color: var(--accent-mid); }
+  .contact-wrapper .section-title { color: white; margin-bottom: 1rem; }
+  .contact-tagline {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: white;
+    font-size: 13.5px;
+    transition: background 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.18); }
+  .contact-link-icon {
+    width: 20px; height: 20px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    height: 0.5px;
+    background: var(--border);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* POSITIONS */
+  .positions-list { display: flex; flex-direction: column; gap: 1rem; }
+  .position-card {
+    background: var(--surface-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .position-card h3 {
+    font-family: var(--font-display);
+    font-size: 15px; font-weight: 600;
+    color: var(--ink); margin-bottom: 4px;
+  }
+  .position-card .pos-org {
+    font-size: 13px; color: var(--accent-mid);
+    font-weight: 500; margin-bottom: 8px;
+  }
+  .position-card p {
+    font-size: 13.5px; color: var(--ink-muted); line-height: 1.7;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--ink-faint);
+    border-top: 0.5px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Sai Divya</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Open to Opportunities</div>
+  <h1>Building tech that<br><span class="accent-word">solves real problems.</span></h1>
+  <p class="hero-desc">
+    Hi, I'm Sai Divya — a Computer Science Engineering student with a 9.66 CGPA, AWS Cloud Practitioner certified, and passionate about creating meaningful software through clean code and creative thinking.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View My Projects ↓</a>
+    <a href="#contact" class="btn-outline">Get In Touch</a>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="meta-num">9.66</div>
+      <div class="meta-label">Current CGPA</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-num">3</div>
+      <div class="meta-label">Certifications</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-num">50+</div>
+      <div class="meta-label">LeetCode Problems</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-num">2</div>
+      <div class="meta-label">Projects Built</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <div class="section-title">A builder with a strong<br>academic foundation</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm Papagatla Sai Divya, a second-year B.Tech Computer Science Engineering student at Mohan Babu University, Chittoor, maintaining a 9.66 CGPA. I care deeply about writing purposeful code — software that solves real-world challenges with clarity and impact.
+      </p>
+      <p>
+        I started with a perfect 100% in my 10th standard and 97.9% in Intermediate (MPC), which reflects the discipline and consistency I bring into everything I do. From building a healthcare booking platform to organizing a national-level hackathon, I've always looked for ways to apply learning beyond the classroom.
+      </p>
+      <p>
+        I'm currently expanding my skills in cloud computing, Java, and full-stack web development, with a keen interest in contributing to collaborative engineering teams.
+      </p>
+      <div class="about-tagline">
+        "From consistent performer to purposeful builder — I write code that matters."
+      </div>
+    </div>
+    <div class="about-side">
+      <h4>Quick Info</h4>
+      <div class="about-detail">
+        <div class="about-detail-icon">🎓</div>
+        <div class="about-detail-text">
+          <strong>Degree</strong>
+          B.Tech CSE, Batch 2023–2027
+        </div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-icon">🏛️</div>
+        <div class="about-detail-text">
+          <strong>University</strong>
+          Mohan Babu University, Chittoor
+        </div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-icon">📍</div>
+        <div class="about-detail-text">
+          <strong>Location</strong>
+          Andhra Pradesh, India
+        </div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-icon">☁️</div>
+        <div class="about-detail-text">
+          <strong>Certified In</strong>
+          AWS Cloud, ServiceNow Admin
+        </div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-icon">💬</div>
+        <div class="about-detail-text">
+          <strong>Languages</strong>
+          English, Telugu
+        </div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-icon">⚡</div>
+        <div class="about-detail-text">
+          <strong>Currently Learning</strong>
+          Advanced Java, Cloud Architecture
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">Skills & Technologies</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">💻</div>
+      <h3>Programming</h3>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Java</span>
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🗄️</div>
+      <h3>Database</h3>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">SQL</span>
+        <span class="skill-tag">DBMS Concepts</span>
+        <span class="skill-tag">Relational Design</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">☁️</div>
+      <h3>Cloud & Platforms</h3>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">AWS</span>
+        <span class="skill-tag highlight">ServiceNow</span>
+        <span class="skill-tag">Cloud Fundamentals</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🛠️</div>
+      <h3>Tools & Dev</h3>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Git</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">GitHub</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🧠</div>
+      <h3>Core CS</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Data Structures</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">OOP</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🤝</div>
+      <h3>Soft Skills</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">Decision Making</span>
+        <span class="skill-tag">Team Collaboration</span>
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Critical Thinking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've Built</div>
+  <div class="section-title">Projects</div>
+  <div class="projects-list">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-title">Book My Care — Healthcare Booking Platform</div>
+        <span class="project-badge">Web App</span>
+      </div>
+      <p class="project-desc">
+        A full-featured healthcare platform that addresses fragmented medical services by unifying appointment booking, medicine delivery, and blood donation into one accessible system.
+      </p>
+      <ul class="project-points">
+        <li>Designed and built an end-to-end appointment scheduling system with automated reminders, reducing patient no-shows</li>
+        <li>Implemented a secure, prescription-based medicine delivery feature ensuring safe and verified pharmaceutical access</li>
+        <li>Developed an intelligent blood donor-receiver matching system to streamline emergency donation requests</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-tag">Java</span>
+        <span class="tech-tag">HTML</span>
+        <span class="tech-tag">CSS</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">SQL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-title">College Event Hub — Unified Event Management System</div>
+        <span class="project-badge">Web Platform</span>
+      </div>
+      <p class="project-desc">
+        A centralized event management platform built to eliminate scattered registrations and missed announcements across a college campus, enabling students to discover and engage with events in one place.
+      </p>
+      <ul class="project-points">
+        <li>Architected a unified platform replacing disconnected communication channels for college events</li>
+        <li>Enabled real-time event notifications and one-click registrations, improving student engagement and attendance</li>
+        <li>Reduced administrative overhead by automating participant tracking and event updates</li>
+      </ul>
+      <div class="project-tech">
+        <span class="tech-tag">HTML</span>
+        <span class="tech-tag">CSS</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">SQL</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <div class="section-title">Education</div>
+  <div class="education-list">
+
+    <div class="edu-card">
+      <div class="edu-year">2023–2027</div>
+      <div class="edu-body">
+        <h3>Bachelor of Technology — Computer Science Engineering</h3>
+        <div class="edu-inst">Mohan Babu University, Chittoor, Andhra Pradesh</div>
+        <div class="edu-score">⭐ CGPA: 9.66</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-year">Mar 2023</div>
+      <div class="edu-body">
+        <h3>Intermediate — Science (MPC)</h3>
+        <div class="edu-inst">Narayana Junior College, Guntur, Andhra Pradesh</div>
+        <div class="edu-score">⭐ 97.9%</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-year">Mar 2021</div>
+      <div class="edu-body">
+        <h3>10th Standard — SSC Board</h3>
+        <div class="edu-inst">Aided High School, Odulavagupalli, Andhra Pradesh</div>
+        <div class="edu-score">⭐ 100%</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certifications & Achievements</div>
+  <div class="cert-grid">
+
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div class="cert-body">
+        <h4>AWS Certified Cloud Practitioner</h4>
+        <p>Amazon Web Services — Demonstrated foundational knowledge of cloud computing, AWS services, and architecture principles.</p>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">⚙️</div>
+      <div class="cert-body">
+        <h4>ServiceNow Certified System Administrator</h4>
+        <p>ServiceNow — Certified in configuring, managing, and administering the ServiceNow platform for enterprise IT workflows.</p>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">☕</div>
+      <div class="cert-body">
+        <h4>SoloLearn — Introduction to Java</h4>
+        <p>Built a strong command of core Java concepts through structured hands-on learning and coding practice.</p>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-body">
+        <h4>LeetCode — 50+ Problems Solved</h4>
+        <p>Earned a LeetCode achievement badge by consistently solving algorithmic problems, demonstrating strong problem-solving ability.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- POSITIONS -->
+<section id="positions">
+  <div class="section-label">Leadership</div>
+  <div class="section-title">Positions of Responsibility</div>
+  <div class="positions-list">
+
+    <div class="position-card">
+      <h3>IEEE Student Branch Member</h3>
+      <div class="pos-org">Mohan Babu University</div>
+      <p>Organized and supported multiple technical events and workshops that promoted innovation and cross-disciplinary collaboration among students. Contributed to building a stronger technical culture on campus.</p>
+    </div>
+
+    <div class="position-card">
+      <h3>Organizer — National-Level 36-Hour Hackathon (Samartha)</h3>
+      <div class="pos-org">Mohan Babu University</div>
+      <p>Led end-to-end coordination of a national-level hackathon — managing participant registrations, event logistics, technical operations, and team communications to ensure a seamless and successful execution.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="section-label">Let's Connect</div>
+    <div class="section-title">Open to opportunities</div>
+    <p class="contact-tagline">I'm actively looking for internships, collaborations, and entry-level software engineering roles. Let's build something great together.</p>
+    <div class="contact-links">
+      <a href="mailto:saidivya1612@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉</span>
+        saidivya1612@gmail.com
+      </a>
+      <a href="tel:+918639030994" class="contact-link">
+        <span class="contact-link-icon">📞</span>
+        +91 86390 30994
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="contact-link">
+        <span class="contact-link-icon">in</span>
+        LinkedIn Profile
+      </a>
+      <a href="https://github.com" target="_blank" class="contact-link">
+        <span class="contact-link-icon">⌥</span>
+        GitHub Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed & built with care · Papagatla Sai Divya · 2025
+</footer>
+
+</body>
+</html>
